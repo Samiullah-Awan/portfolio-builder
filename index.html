@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aura — Premium Portfolio & Resume Builder</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;600;800&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Share+Tech+Mono&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <!-- Decorative Background Glow Accents -->
+  <div class="bg-glow bg-glow-1" id="glow-1"></div>
+  <div class="bg-glow bg-glow-2" id="glow-2"></div>
+  <div class="bg-glow bg-glow-3" id="glow-3"></div>
+
+  <div class="app-container">
+    <!-- LEFT: EDITOR SIDEBAR -->
+    <aside class="editor-sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <span class="logo-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+          <h1>AURA</h1>
+        </div>
+        <p class="tagline">Craft your premium portfolio & resume</p>
+      </div>
+
+      <!-- Editor Section Tabs / Accordion -->
+      <nav class="sidebar-nav">
+        <button class="nav-btn active" data-target="section-profile"><i class="fa-regular fa-user"></i> Profile</button>
+        <button class="nav-btn" data-target="section-skills"><i class="fa-solid fa-screwdriver-wrench"></i> Skills</button>
+        <button class="nav-btn" data-target="section-experience"><i class="fa-solid fa-briefcase"></i> Experience</button>
+        <button class="nav-btn" data-target="section-projects"><i class="fa-solid fa-code-fork"></i> Projects</button>
+        <button class="nav-btn" data-target="section-theme"><i class="fa-solid fa-palette"></i> Design</button>
+      </nav>
+
+      <div class="sidebar-content">
+        <!-- Profile Form -->
+        <section id="section-profile" class="form-section active">
+          <h2>Personal Details</h2>
+          <div class="input-grid">
+            <div class="input-group">
+              <label for="input-name">Full Name</label>
+              <input type="text" id="input-name" placeholder="Alex Rivera">
+            </div>
+            <div class="input-group">
+              <label for="input-title">Professional Title</label>
+              <input type="text" id="input-title" placeholder="Lead Full-Stack Architect">
+            </div>
+            <div class="input-group">
+              <label for="input-email">Email Address</label>
+              <input type="email" id="input-email" placeholder="alex.rivera@example.com">
+            </div>
+            <div class="input-group">
+              <label for="input-phone">Phone Number</label>
+              <input type="text" id="input-phone" placeholder="+1 (555) 123-4567">
+            </div>
+            <div class="input-group">
+              <label for="input-website">Personal Website</label>
+              <input type="url" id="input-website" placeholder="https://alexrivera.dev">
+            </div>
+            <div class="input-group">
+              <label for="input-github">GitHub Username</label>
+              <input type="text" id="input-github" placeholder="github.com/alexrivera">
+            </div>
+            <div class="input-group">
+              <label for="input-linkedin">LinkedIn Username</label>
+              <input type="text" id="input-linkedin" placeholder="linkedin.com/in/alexrivera">
+            </div>
+            <div class="input-group full-width">
+              <label for="input-bio">Professional Summary</label>
+              <textarea id="input-bio" rows="4" placeholder="Brief statement about your career focus, technical expertise, and what drives you. Make it impactful."></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- Skills Form -->
+        <section id="section-skills" class="form-section">
+          <h2>Skills & Expertise</h2>
+          <p class="section-desc">Add technical and soft skills. Group them or separate by commas.</p>
+          <div class="input-group">
+            <label for="input-skills-tech">Technical Skills (Comma separated)</label>
+            <textarea id="input-skills-tech" rows="3" placeholder="React, TypeScript, Node.js, GraphQL, PostgreSQL, AWS, Docker"></textarea>
+          </div>
+          <div class="input-group">
+            <label for="input-skills-soft">Methodologies & Soft Skills (Comma separated)</label>
+            <textarea id="input-skills-soft" rows="3" placeholder="Agile Scrums, System Design, Team Mentorship, CI/CD pipelines"></textarea>
+          </div>
+        </section>
+
+        <!-- Experience Form -->
+        <section id="section-experience" class="form-section">
+          <div class="section-header-row">
+            <h2>Work Experience</h2>
+            <button type="button" id="btn-add-experience" class="btn btn-secondary-sm"><i class="fa-solid fa-plus"></i> Add Job</button>
+          </div>
+          <div id="experience-list" class="dynamic-list">
+            <!-- Dynamic elements injected here -->
+          </div>
+        </section>
+
+        <!-- Projects Form -->
+        <section id="section-projects" class="form-section">
+          <div class="section-header-row">
+            <h2>Key Projects</h2>
+            <button type="button" id="btn-add-project" class="btn btn-secondary-sm"><i class="fa-solid fa-plus"></i> Add Project</button>
+          </div>
+          <div id="projects-list" class="dynamic-list">
+            <!-- Dynamic elements injected here -->
+          </div>
+        </section>
+
+        <!-- Theme Form -->
+        <section id="section-theme" class="form-section">
+          <h2>Template Customization</h2>
+          <div class="theme-select-grid">
+            <label class="theme-option-card" for="theme-glassmorphism-dark">
+              <input type="radio" name="theme-select" id="theme-glassmorphism-dark" value="glassmorphism-dark" checked>
+              <div class="theme-preview-box theme-glassmorphism-dark-preview"></div>
+              <span>Glassmorphism Dark</span>
+            </label>
+            <label class="theme-option-card" for="theme-cyberpunk">
+              <input type="radio" name="theme-select" id="theme-cyberpunk" value="cyberpunk">
+              <div class="theme-preview-box theme-cyberpunk-preview"></div>
+              <span>Cyberpunk</span>
+            </label>
+            <label class="theme-option-card" for="theme-sleek-slate">
+              <input type="radio" name="theme-select" id="theme-sleek-slate" value="sleek-slate">
+              <div class="theme-preview-box theme-sleek-slate-preview"></div>
+              <span>Sleek Slate</span>
+            </label>
+            <label class="theme-option-card" for="theme-minimalist-light">
+              <input type="radio" name="theme-select" id="theme-minimalist-light" value="minimalist-light">
+              <div class="theme-preview-box theme-minimalist-light-preview"></div>
+              <span>Minimalist Light</span>
+            </label>
+          </div>
+
+          <div class="settings-group">
+            <h3>Visual Toggles</h3>
+            <div class="toggle-control">
+              <label for="toggle-glow" class="toggle-switch">
+                <input type="checkbox" id="toggle-glow" checked>
+                <span class="slider"></span>
+              </label>
+              <span>Enable Background Glow Accents</span>
+            </div>
+            <div class="toggle-control">
+              <label for="toggle-avatar" class="toggle-switch">
+                <input type="checkbox" id="toggle-avatar" checked>
+                <span class="slider"></span>
+              </label>
+              <span>Show Accent Avatar Initials</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Action Panel -->
+      <div class="sidebar-actions">
+        <button id="btn-load-sample" class="btn btn-secondary"><i class="fa-solid fa-database"></i> Load Sample Data</button>
+        <button id="btn-reset" class="btn btn-danger"><i class="fa-solid fa-trash-can"></i> Reset</button>
+      </div>
+    </aside>
+
+    <!-- RIGHT: LIVE PREVIEW PANEL -->
+    <main class="preview-panel">
+      <!-- Toolbar -->
+      <div class="preview-toolbar">
+        <div class="toolbar-status">
+          <span class="status-indicator"></span> Live Preview (Auto-saved)
+        </div>
+        <div class="toolbar-actions">
+          <button id="btn-export-pdf" class="btn btn-primary"><i class="fa-solid fa-file-pdf"></i> Export PDF / Print</button>
+        </div>
+      </div>
+
+      <!-- Preview Viewport Container -->
+      <div class="preview-viewport">
+        <!-- Rendered Card Frame -->
+        <div id="resume-preview" class="resume-card-container theme-glassmorphism-dark">
+          <!-- Banner Decoration (for templates that use it) -->
+          <div class="theme-banner"></div>
+
+          <!-- Resume Main Content Grid -->
+          <div class="resume-layout">
+            <!-- Left/Top Section: Brand & Contact Info -->
+            <header class="resume-header">
+              <div class="header-main">
+                <div class="avatar-box" id="preview-avatar-container">
+                  <span id="preview-initials">AR</span>
+                </div>
+                <div class="title-details">
+                  <h1 id="preview-name" class="dynamic-text">Alex Rivera</h1>
+                  <p id="preview-title" class="dynamic-text sub-title">Lead Full-Stack Architect</p>
+                </div>
+              </div>
+              
+              <!-- Contact List -->
+              <div class="contact-info" id="preview-contact">
+                <!-- Injected via JavaScript -->
+              </div>
+            </header>
+
+            <!-- Grid Content Split -->
+            <div class="resume-body">
+              <!-- Left Column (Bio & Skills) -->
+              <div class="body-sidebar">
+                <section class="resume-section" id="preview-section-bio">
+                  <h3 class="section-title">Profile Summary</h3>
+                  <div class="section-divider"></div>
+                  <p id="preview-bio" class="dynamic-text-block">Crafting robust, high-performance web systems. Specializing in Node.js backend architectures and immersive Frontend designs.</p>
+                </section>
+
+                <section class="resume-section" id="preview-section-skills">
+                  <h3 class="section-title">Skills & Tech Stack</h3>
+                  <div class="section-divider"></div>
+                  <div class="skills-block">
+                    <h4 class="skills-sub-title">Core Technologies</h4>
+                    <div id="preview-skills-tech" class="tags-container">
+                      <!-- Injected via JS -->
+                    </div>
+                  </div>
+                  <div class="skills-block" id="skills-soft-container">
+                    <h4 class="skills-sub-title">Methodologies & Soft</h4>
+                    <div id="preview-skills-soft" class="tags-container">
+                      <!-- Injected via JS -->
+                    </div>
+                  </div>
+                </section>
+              </div>
+
+              <!-- Right Column (Experience & Projects) -->
+              <div class="body-main">
+                <section class="resume-section" id="preview-section-experience">
+                  <h3 class="section-title">Professional Experience</h3>
+                  <div class="section-divider"></div>
+                  <div id="preview-experience-list" class="timeline-container">
+                    <!-- Dynamic Experience entries -->
+                  </div>
+                </section>
+
+                <section class="resume-section" id="preview-section-projects">
+                  <h3 class="section-title">Key Projects</h3>
+                  <div class="section-divider"></div>
+                  <div id="preview-projects-list" class="projects-grid">
+                    <!-- Dynamic Project cards -->
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Javascript File -->
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
