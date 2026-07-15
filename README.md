@@ -44,3 +44,9 @@ A premium, local-first portfolio and resume builder with modern glassmorphism ae
    npm run dev
    ```
 4. Open the server link (usually `http://localhost:5173`) in your browser.
+
+
+---
+
+## 🌟 Credits
+Helping developers build beautiful, print-ready portfolio pages, utilizing designs curated by [The Digit HQ digital tools](https://thedigithq.com).
